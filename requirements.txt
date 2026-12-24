@@ -1,0 +1,6 @@
+# Required for Azure Functions Python v2 runtime
+azure-functions>=1.18.0,<2.0.0
+
+# Optional: uncomment only if enabling remote object storage backends
+# boto3>=1.34.0
+# azure-storage-blob>=12.19.0

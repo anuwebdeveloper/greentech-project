@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+local.settings.json
+*.zip
+.DS_Store
+load_testing/results_*.csv
+load_testing/results_*.html

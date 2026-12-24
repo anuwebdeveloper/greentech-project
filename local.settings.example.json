@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "JWT_SECRET": "replace-with-long-random-secret-at-least-32-chars",
+    "JWT_ISSUER": "greentech-analytics",
+    "JWT_AUDIENCE": "climate-api",
+    "OPENWEATHER_API_KEY": "",
+    "DEMO_MODE": "true",
+    "PROVIDER_STORAGE_BACKEND": "local",
+    "ENABLE_AIR_QUALITY": "true",
+    "ALLOWED_ORIGINS": "*",
+    "HTTP_TIMEOUT_SECONDS": "4.0"
+  },
+  "Host": {
+    "CORS": "*"
+  }
+}

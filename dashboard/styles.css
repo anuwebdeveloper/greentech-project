@@ -1,0 +1,28 @@
+.city-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgb(203 213 225);
+  background-color: rgb(15 23 42);
+  border: 1px solid rgb(51 65 85);
+  transition: all 150ms ease;
+}
+.city-chip:hover {
+  border-color: rgb(16 185 129);
+  color: rgb(110 231 183);
+}
+.kpi-card {
+  background-color: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgb(30 41 59);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+.kpi-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(148 163 184);
+  font-weight: 600;
+}

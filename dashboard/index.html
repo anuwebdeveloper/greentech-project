@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenTech Analytics — Multi-Cloud Climate Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-widest">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+          GreenTech Analytics · Dual-Cloud Serverless
+        </div>
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight mt-1">Climate &amp; Sustainability Monitor</h1>
+        <p class="text-slate-400 text-sm mt-1">AWS Lambda &amp; Azure Functions with automatic failover and baseline anomaly tracking.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="servedBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">Idle</span>
+        <span id="modeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">Demo Preview Ready</span>
+      </div>
+    </header>
+
+    <!-- Endpoint & Auth Config -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Provider Configuration &amp; Failover</h2>
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+          <input id="demoPreviewToggle" type="checkbox" checked class="accent-emerald-500 rounded" />
+          Use built-in Demo Preview (no deployed URLs needed)
+        </label>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1" for="awsUrl">AWS Lambda Climate URL</label>
+          <input id="awsUrl" type="url" placeholder="https://api-id.execute-api.region.amazonaws.com/climate"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1" for="azureUrl">Azure Function Climate URL</label>
+          <input id="azureUrl" type="url" placeholder="https://app-name.azurewebsites.net/api/climate"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1" for="bearerToken">Bearer Token / HS256 JWT (session only)</label>
+          <input id="bearerToken" type="password" placeholder="Paste token from scripts/generate_token.py"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1" for="primaryProvider">Primary Provider</label>
+          <select id="primaryProvider"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-emerald-500">
+            <option value="Azure">Azure Functions (primary) → AWS fallback</option>
+            <option value="AWS">AWS Lambda (primary) → Azure fallback</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="failoverToggle" type="checkbox" checked class="accent-emerald-500 rounded" />
+          Enable automatic failover to secondary cloud
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="simulateFailureToggle" type="checkbox" class="accent-amber-500 rounded" />
+          Simulate primary outage (test failover path)
+        </label>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+      <form id="searchForm" class="flex-1 flex gap-2">
+        <input id="cityInput" type="text" value="Jaipur" placeholder="Enter city (e.g., Jaipur, Delhi, Mumbai, London)"
+          class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-emerald-500" />
+        <button type="submit"
+          class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition">
+          Fetch Climate
+        </button>
+      </form>
+      <button id="compareBtn" type="button"
+        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 font-medium text-sm transition">
+        Compare Both Clouds
+      </button>
+    </section>
+
+    <div class="flex flex-wrap gap-2" id="quickCities">
+      <button data-city="Jaipur" class="city-chip">Jaipur</button>
+      <button data-city="Delhi" class="city-chip">Delhi</button>
+      <button data-city="Mumbai" class="city-chip">Mumbai</button>
+      <button data-city="Bengaluru" class="city-chip">Bengaluru</button>
+      <button data-city="Chennai" class="city-chip">Chennai</button>
+      <button data-city="London" class="city-chip">London</button>
+      <button data-city="New York" class="city-chip">New York</button>
+      <button data-city="Tokyo" class="city-chip">Tokyo</button>
+    </div>
+
+    <!-- Error Banner -->
+    <div id="errorBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"></div>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kpi-card">
+        <span class="kpi-label">Temperature</span>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="tempVal" class="text-3xl font-bold">--</span>
+          <span id="anomalyPill" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">--</span>
+        </div>
+        <span id="conditionVal" class="text-xs text-slate-400 mt-1 block">Baseline comparison pending</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Humidity</span>
+        <div class="text-3xl font-bold mt-1" id="humidityVal">--</div>
+        <span id="humidityBaseVal" class="text-xs text-slate-400 mt-1 block">Monthly baseline: --</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Air Quality (AQI)</span>
+        <div class="text-3xl font-bold mt-1" id="aqiVal">--</div>
+        <span id="aqiDetailVal" class="text-xs text-slate-400 mt-1 block">Optional enrichment</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Climate Risk &amp; Latency</span>
+        <div class="flex items-baseline gap-2 mt-1">
+          <span id="riskVal" class="text-2xl font-bold uppercase">--</span>
+        </div>
+        <span id="latencyVal" class="text-xs text-slate-400 mt-1 block">Round-trip: -- ms</span>
+      </div>
+    </section>
+
+    <!-- Advisory & Dual-Cloud Latency Bars -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-2">
+        <h3 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider">Sustainability Advisory</h3>
+        <p id="advisoryText" class="text-sm text-slate-200 leading-relaxed">Select a city and fetch telemetry to view baseline variance and advisory notes.</p>
+        <p id="metaLine" class="text-xs text-slate-400 pt-2 border-t border-slate-800">Auth: -- · Source: -- · Cache hit: --</p>
+      </div>
+
+      <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Dual-Cloud Comparison</h3>
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-amber-300 font-medium">AWS Lambda</span>
+              <span id="awsCompareLabel" class="text-slate-400">Not measured</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="awsBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-sky-300 font-medium">Azure Functions</span>
+              <span id="azureCompareLabel" class="text-slate-400">Not measured</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="azureBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Log -->
+    <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold text-slate-200 uppercase tracking-wider">Request &amp; Failover Log</h3>
+        <button id="clearLogBtn" class="text-xs text-slate-400 hover:text-slate-200">Clear log</button>
+      </div>
+      <div id="eventLog" class="font-mono text-xs space-y-1 max-h-44 overflow-y-auto text-slate-300"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+city,country,month,avg_temp_c,avg_humidity_pct,avg_rainfall_mm,source_tag
+Jaipur,IN,1,15.2,52,7,sample_synthetic_baseline
+Jaipur,IN,2,18.8,43,10,sample_synthetic_baseline
+Jaipur,IN,3,24.5,32,4,sample_synthetic_baseline
+Jaipur,IN,4,30.2,24,5,sample_synthetic_baseline
+Jaipur,IN,5,33.4,26,16,sample_synthetic_baseline
+Jaipur,IN,6,32.8,46,56,sample_synthetic_baseline
+Jaipur,IN,7,28.9,70,202,sample_synthetic_baseline
+Jaipur,IN,8,27.6,74,186,sample_synthetic_baseline
+Jaipur,IN,9,27.4,62,68,sample_synthetic_baseline
+Jaipur,IN,10,25.1,42,14,sample_synthetic_baseline
+Jaipur,IN,11,20.4,44,4,sample_synthetic_baseline
+Jaipur,IN,12,16.1,50,5,sample_synthetic_baseline
+Delhi,IN,1,14.1,66,19,sample_synthetic_baseline
+Delhi,IN,2,17.5,57,18,sample_synthetic_baseline
+Delhi,IN,3,23.0,45,13,sample_synthetic_baseline
+Delhi,IN,4,29.1,33,10,sample_synthetic_baseline
+Delhi,IN,5,32.8,34,21,sample_synthetic_baseline
+Delhi,IN,6,33.1,50,70,sample_synthetic_baseline
+Delhi,IN,7,30.2,73,195,sample_synthetic_baseline
+Delhi,IN,8,29.3,76,192,sample_synthetic_baseline
+Delhi,IN,9,28.6,67,105,sample_synthetic_baseline
+Delhi,IN,10,25.3,54,14,sample_synthetic_baseline
+Delhi,IN,11,19.8,57,5,sample_synthetic_baseline
+Delhi,IN,12,15.3,65,9,sample_synthetic_baseline
+Mumbai,IN,1,24.2,64,1,sample_synthetic_baseline
+Mumbai,IN,2,25.0,63,1,sample_synthetic_baseline
+Mumbai,IN,3,26.8,66,0,sample_synthetic_baseline
+Mumbai,IN,4,28.5,71,1,sample_synthetic_baseline
+Mumbai,IN,5,29.8,73,12,sample_synthetic_baseline
+Mumbai,IN,6,28.7,81,490,sample_synthetic_baseline
+Mumbai,IN,7,27.4,86,780,sample_synthetic_baseline
+Mumbai,IN,8,27.2,86,520,sample_synthetic_baseline
+Mumbai,IN,9,27.4,83,310,sample_synthetic_baseline
+Mumbai,IN,10,28.1,74,72,sample_synthetic_baseline
+Mumbai,IN,11,27.2,66,13,sample_synthetic_baseline
+Mumbai,IN,12,25.4,64,2,sample_synthetic_baseline
+Bengaluru,IN,1,21.4,59,2,sample_synthetic_baseline
+Bengaluru,IN,2,23.6,51,7,sample_synthetic_baseline
+Bengaluru,IN,3,26.2,46,15,sample_synthetic_baseline
+Bengaluru,IN,4,27.6,52,48,sample_synthetic_baseline
+Bengaluru,IN,5,26.9,62,118,sample_synthetic_baseline
+Bengaluru,IN,6,24.4,74,86,sample_synthetic_baseline
+Bengaluru,IN,7,23.3,78,102,sample_synthetic_baseline
+Bengaluru,IN,8,23.2,79,132,sample_synthetic_baseline
+Bengaluru,IN,9,23.5,76,195,sample_synthetic_baseline
+Bengaluru,IN,10,23.2,73,168,sample_synthetic_baseline
+Bengaluru,IN,11,22.0,69,56,sample_synthetic_baseline
+Bengaluru,IN,12,20.9,64,15,sample_synthetic_baseline
+Chennai,IN,1,25.1,75,24,sample_synthetic_baseline
+Chennai,IN,2,26.5,72,9,sample_synthetic_baseline
+Chennai,IN,3,28.6,71,4,sample_synthetic_baseline
+Chennai,IN,4,30.8,71,15,sample_synthetic_baseline
+Chennai,IN,5,32.5,66,40,sample_synthetic_baseline
+Chennai,IN,6,31.8,62,56,sample_synthetic_baseline
+Chennai,IN,7,30.4,66,98,sample_synthetic_baseline
+Chennai,IN,8,29.9,69,126,sample_synthetic_baseline
+Chennai,IN,9,29.5,73,135,sample_synthetic_baseline
+Chennai,IN,10,28.1,79,280,sample_synthetic_baseline
+Chennai,IN,11,26.4,82,355,sample_synthetic_baseline
+Chennai,IN,12,25.2,79,150,sample_synthetic_baseline
+London,GB,1,5.2,81,55,sample_synthetic_baseline
+London,GB,2,5.5,78,41,sample_synthetic_baseline
+London,GB,3,7.6,74,42,sample_synthetic_baseline
+London,GB,4,10.1,70,44,sample_synthetic_baseline
+London,GB,5,13.4,69,49,sample_synthetic_baseline
+London,GB,6,16.5,68,46,sample_synthetic_baseline
+London,GB,7,18.8,67,45,sample_synthetic_baseline
+London,GB,8,18.5,70,50,sample_synthetic_baseline
+London,GB,9,15.8,75,49,sample_synthetic_baseline
+London,GB,10,12.2,80,68,sample_synthetic_baseline
+London,GB,11,8.3,82,62,sample_synthetic_baseline
+London,GB,12,5.8,82,56,sample_synthetic_baseline
+New York,US,1,0.8,61,85,sample_synthetic_baseline
+New York,US,2,2.0,59,78,sample_synthetic_baseline
+New York,US,3,6.2,58,102,sample_synthetic_baseline
+New York,US,4,11.8,57,104,sample_synthetic_baseline
+New York,US,5,17.2,61,102,sample_synthetic_baseline
+New York,US,6,22.1,63,105,sample_synthetic_baseline
+New York,US,7,24.9,64,112,sample_synthetic_baseline
+New York,US,8,24.2,66,106,sample_synthetic_baseline
+New York,US,9,20.4,66,96,sample_synthetic_baseline
+New York,US,10,14.3,63,94,sample_synthetic_baseline
+New York,US,11,8.8,62,92,sample_synthetic_baseline
+New York,US,12,3.6,62,95,sample_synthetic_baseline
+Tokyo,JP,1,5.4,51,52,sample_synthetic_baseline
+Tokyo,JP,2,6.1,52,58,sample_synthetic_baseline
+Tokyo,JP,3,9.2,57,114,sample_synthetic_baseline
+Tokyo,JP,4,14.3,61,125,sample_synthetic_baseline
+Tokyo,JP,5,18.8,66,138,sample_synthetic_baseline
+Tokyo,JP,6,22.0,73,168,sample_synthetic_baseline
+Tokyo,JP,7,25.8,75,154,sample_synthetic_baseline
+Tokyo,JP,8,27.1,73,162,sample_synthetic_baseline
+Tokyo,JP,9,23.4,73,210,sample_synthetic_baseline
+Tokyo,JP,10,18.0,67,198,sample_synthetic_baseline
+Tokyo,JP,11,12.7,60,94,sample_synthetic_baseline
+Tokyo,JP,12,7.8,53,56,sample_synthetic_baseline
